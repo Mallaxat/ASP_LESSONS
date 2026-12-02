@@ -6,6 +6,8 @@ namespace Lessons.Repository;
 public interface IProductRepository
 {
     Task<List<Product>> FindAll();
-    Task<Product?> FindByIF(int id);
-    Task<Product> ADd(Product product);
+    
+    Task<Product?> FindById(int id);
+    
+    Task<Product> Add(Product product);
 }

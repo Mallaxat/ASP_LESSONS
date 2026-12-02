@@ -1,8 +1,9 @@
 ﻿namespace Lessons.Caching;
 
 //Паттерн стратегия, если ключа нет, то будет использоваться функция factory
-public interface iCacheStategy
+public interface ICacheStrategy
 {
-    Task<T> GetOrCreateAsync<T>(string key, Func<Task<T>> factory);
+    Task<T> GetOrCreatAsync<T>(string key, Func<Task<T>> factory);
     
+    Task InvalidateAsync(string key);
 }
