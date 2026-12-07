@@ -9,5 +9,12 @@
       <jdbc-url>jdbc:mysql://127.0.0.1:3307/lesson12?user=lesson12&amp;password=lesson12-dev</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
+    <data-source source="LOCAL" name="0@localhost" uuid="10e6640d-78ca-4612-b477-9eb61dd9d636">
+      <driver-ref>redis</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>jdbc.RedisDriver</jdbc-driver>
+      <jdbc-url>jdbc:redis://localhost:6381/0</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
   </component>
 </project>
