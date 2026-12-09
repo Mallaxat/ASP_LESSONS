@@ -1,0 +1,22 @@
+﻿@model List<Lessons.DTO.DtoBook>
+
+<h2>Список книг</h2>
+<table border="1px">
+    <thead>
+    <tr>
+        <td>ID</td>
+        <td>Название</td>
+        <td>Автор</td>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var books in Model)
+    {
+        <tr>
+            <td>@books.Id</td>
+            <td>@books.Title</td>
+            <td>@books.Autor</td>
+        </tr>
+    }
+    </tbody>
+</table>

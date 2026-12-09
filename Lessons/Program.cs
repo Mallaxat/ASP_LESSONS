@@ -1,20 +1,26 @@
-using Microsoft.Extensions.Caching.Distributed;
-using Microsoft.Extensions.Diagnostics.HealthChecks;
-using MySql.Data.MySqlClient;
+using Lessons.DB;
+using Lessons.Repositories;
+using Lessons.Service;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddControllersWithViews();
 
-var redisConnectionString = builder.Configuration.GetConnectionString("Redis")
-    ?? throw new InvalidOperationException("ConnectionStrings:Redis is required.");
-builder.Services.AddStackExchangeRedisCache(options =>
-{
-    options.Configuration = redisConnectionString;
-    options.InstanceName = "Lesson12:";
-});
+builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IBookRepository, BookRepository>();
+builder.Services.AddScoped<IBookService, BookService>();
+
+//Надо с этим разобрааааться
+var mysqlConnectionString = builder.Configuration.GetConnectionString("MySQL")
+    ?? throw new InvalidOperationException("ConnectionStrings:MySQL is required.");
+builder.Services.AddDbContext<AppDbContext>(options => options.UseMySQL(mysqlConnectionString));
 
 var app = builder.Build();
 app.MapControllers();
+
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.EnsureCreatedAsync();
+}
 
 app.Run();
 
