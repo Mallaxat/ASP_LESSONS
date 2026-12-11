@@ -1,29 +1,29 @@
-﻿@model Lessons.DTO.CreateBook
+﻿@model asp_lesson_introduction.Dtos.BookCreateDto
 
-<!--Шо це такое?-->
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 
 @{
+    Layout = "_Layout";
     ViewData["Title"] = "Создание книги";
 }
-<h1>Create Book</h1>
-<!--Привязать форму к конкретному экшону
-с помощью TagHelpers asp-controller="Book" Controller автоматом отбросится
-asp-action="куда отпраляется запрос" на какой енд поинт
-"Create"-это именно что метод, не запрос
--->
-<form asp-controller="Book" asp-action="Create" method="post">
-    <!--
-    asp-for- к каому полю привязываем
--->
-    <div>
-        <label asp-for="Title">Title</label>
-        <input asp-for="Title"/>
-    </div>
-    <div>
-        <label asp-for="Author">Author</label>
-        <input asp-for="Author"/>
-    </div>
-    <button type="submit"> Create</button>
-    <button type="button" asp-action="Index"> Cancel</button>
-</form>
+
+<main class="book-page">
+    <h1>Создание новой книги</h1>
+
+    <form asp-controller="Book" asp-action="Create" method="post" class="book-card book-form">
+        <div>
+            <label asp-for="Title">Название</label>
+            <input asp-for="Title" />
+        </div>
+
+        <div>
+            <label asp-for="Author">Автор</label>
+            <input asp-for="Author" />
+        </div>
+
+        <div class="book-form-actions">
+            <button type="submit" class="book-form-submit">Создать</button>
+            <a asp-action="Index" class="book-form-cancel">Отмена</a>
+        </div>
+    </form>
+</main>

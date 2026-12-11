@@ -1,14 +1,18 @@
-﻿using Lessons.Models;
+﻿using asp_lesson_introduction.Models;
 
-namespace Lessons.Repositories;
+namespace asp_lesson_introduction.Repositories;
 
 public interface IBookRepository
 {
-    public Task<List<Book>> FindAll(CancellationToken ct);
-    public Task<Book>? FindById(int id,CancellationToken ct);
-    public Task<List<Book>> FindByAutor(string autor,CancellationToken ct);
-    public Task<Book> Insert(Book book,CancellationToken ct);
-    public Task<Book> Update(Book book,CancellationToken ct);
-    public Task DeleteById(int id,CancellationToken ct);
-
+    Task<List<Book>> FindAll(CancellationToken ct);
+    
+    Task<Book?> FindById(int id, CancellationToken ct);
+    
+    Task<List<Book>> FindByAuthor(string author, CancellationToken ct);
+    
+    Task<Book> Insert(Book book, CancellationToken ct);
+    
+    Task<Book?> Update(Book book, CancellationToken ct);
+    
+    Task DeleteById(int id, CancellationToken ct);
 }

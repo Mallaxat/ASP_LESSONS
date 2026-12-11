@@ -1,9 +1,9 @@
-﻿using Lessons.Models;
+﻿using asp_lesson_introduction.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace Lessons.DB;
+namespace asp_lesson_introduction.Db;
 
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions options) : DbContext(options)
 {
     public DbSet<Book> Books { get; set; }
 
@@ -13,20 +13,20 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             new Book
             {
                 Id = 1,
-                Author = "Av1",
-                Title = "Title1"
+                Title = "The Dark Knight",
+                Author = "J.R.R. Tolkien",
             },
             new Book
             {
                 Id = 2,
-                Author = "Av2",
-                Title = "Title2"
+                Title = "Clean Code",
+                Author = "Robert Martin",
             },
             new Book
             {
                 Id = 3,
-                Author = "Av3",
-                Title = "Title3"
+                Title = "Clean Architecture",
+                Author = "Robert Martin",
             }
         );
     }

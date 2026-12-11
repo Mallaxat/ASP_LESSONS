@@ -1,18 +1,16 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Lessons.Models;
+namespace asp_lesson_introduction.Models;
 
 public class Book
 {
-
     public int Id { get; set; }
     
+    [Required]
     [MaxLength(64)]
-    [Required]
-    public string Title { get; set; } = String.Empty;
+    public string Title { get; set; } = string.Empty;
     
+    [Required]
     [MaxLength(128)]
-    [Required]
-    public string Author { get; set; } = String.Empty;
-    
+    public string Author { get; set; } = string.Empty;
 }
