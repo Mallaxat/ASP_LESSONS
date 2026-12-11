@@ -14,12 +14,12 @@ public static class BookMapper
     {
         Id = dtoBook.Id,
         Title = dtoBook.Title,
-        Author = dtoBook.Autor
+        Author = dtoBook.Author
     };
 
     public static Book ToModel(this CreateBook dtoBook)=> new()
     {
         Title = dtoBook.Title,
-        Author = dtoBook.Autor
+        Author = dtoBook.Author
     };
 }

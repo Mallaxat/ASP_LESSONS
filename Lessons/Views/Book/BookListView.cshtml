@@ -1,5 +1,9 @@
 ﻿@model List<Lessons.DTO.DtoBook>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 
+@{
+    ViewData["Title"] = "Redact";
+}
 <h2>Список книг</h2>
 <table border="1px">
     <thead>
@@ -7,6 +11,7 @@
         <td>ID</td>
         <td>Название</td>
         <td>Автор</td>
+        <td>Действие</td>
     </tr>
     </thead>
     <tbody>
@@ -14,8 +19,22 @@
     {
         <tr>
             <td>@books.Id</td>
-            <td>@books.Title</td>
-            <td>@books.Autor</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@books.Id"> @books.Title</a>
+               
+            </td>
+            <td>@books.Author</td>
+            <td>
+                <button>
+                    <a asp-action="EditPage" asp-route-id="@books.Id">Редактировать</a>
+                </button>
+                <form asp-action="Delete" asp-route-id="@books.Id" method="post" style="display: inline">
+                    <button type="submit">
+                        <a>Удалить</a>
+                    </button>
+                </form>
+
+            </td>
         </tr>
     }
     </tbody>

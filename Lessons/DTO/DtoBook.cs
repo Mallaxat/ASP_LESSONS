@@ -1,3 +1,17 @@
-﻿namespace Lessons.DTO;
+﻿using System.ComponentModel.DataAnnotations;
 
-public record class DtoBook(int Id,  string Title,string Autor);
+namespace Lessons.DTO;
+
+public record class DtoBook(
+    [Required]
+    [Range(1,int.MaxValue)]
+    int Id,  
+    
+    [MaxLength(64)]
+    [Required]
+    string Title,
+    
+    [MaxLength(128)]
+    [Required]
+    string Author
+    );
