@@ -31,6 +31,7 @@ public class BookService(IBookRepository repository, HybridCache cache) : IBookS
 
     public async Task<List<BookDto>> ListAuthorBooks(string author, CancellationToken ct)
     {
+        //Попробовать вариант с фильтром из кеша
         var searchAuthor = author.Trim().ToLowerInvariant();
         return await cache.GetOrCreateAsync($"author:{BookListAuthorKey}:{searchAuthor}", async fabric =>
         {
@@ -52,6 +53,7 @@ public class BookService(IBookRepository repository, HybridCache cache) : IBookS
         var book = await repository.Update(dto.ToModel(), ct);
         if (book is null)
             throw new KeyNotFoundException($"Book with id '{dto.Id}' not found");
+
         await cache.RemoveAsync(BookListKey);
         await cache.RemoveAsync($"book:{dto.Id}");
         await cache.RemoveByTagAsync(BookListAuthorKey);
