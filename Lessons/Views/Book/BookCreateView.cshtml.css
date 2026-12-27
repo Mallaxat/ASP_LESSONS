@@ -1,4 +1,4 @@
-﻿.book-page {
+.book-page {
     max-width: 640px;
     margin: clamp(16px, 5vw, 40px) auto;
     padding: clamp(16px, 4vw, 30px);
